@@ -70,6 +70,10 @@ namespace ghostCodes.Interactions
                         ItemAdjustBattery(item, player);
                 }
             }
+
+            // V80+/V81: the utility slot item (ItemOnlySlot) is not part of ItemSlots.
+            if (player.ItemOnlySlot != null && System.Array.IndexOf(player.ItemSlots, player.ItemOnlySlot) < 0 && Rand.Next(101) >= 50)
+                ItemAdjustBattery(player.ItemOnlySlot, player);
         }
 
         private static void ItemAdjustBattery(GrabbableObject item, PlayerControllerB player)
@@ -116,7 +120,7 @@ namespace ghostCodes.Interactions
                         continue;
 
                     if (item.isHeld && item.scrapValue > 0 && Rand.Next(101) >= 50)
-                        item.ActivateItemServerRpc(true, true);
+                        item.ActivateItemRpc(true, true);
                 }
             }
             else
@@ -127,7 +131,7 @@ namespace ghostCodes.Interactions
                         continue;
 
                     if (item.isInFactory && item.scrapValue > 0 && Rand.Next(101) >= 50)
-                        item.ActivateItemServerRpc(true, true);
+                        item.ActivateItemRpc(true, true);
                 }
             }
         }

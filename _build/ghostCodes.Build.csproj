@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Sdk Name="Evaisa.NetcodePatcher.MSBuild" Version="4.5.0" />
+  <!-- Minimal build project for the V81 fix build (the upstream csproj has hardcoded paths and a netcode-patch 3.x Exec). -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>ghostCodes</AssemblyName>
+    <RootNamespace>ghostCodes</RootNamespace>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <DebugType>embedded</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+    <Optimize>true</Optimize>
+    <NoWarn>CS0618;CS0649;CS0168;CS0414;CS0169;CS0219;CS0162;CS8632;CS0436</NoWarn>
+    <GameManaged>E:\Games\SteamLibrary\steamapps\common\Lethal Company\Lethal Company_Data\Managed</GameManaged>
+    <BepCore>E:\Vortex Mods\lethalcompany\BepInEx-BepInExPack-5.4.2305\BepInEx\core</BepCore>
+    <ModPackages>D:\Documents\External Projects\_mod-packages</ModPackages>
+    <!-- V81: Unity 2022.3.62, Netcode for GameObjects 1.12.x -->
+    <NetcodePatcherUnityVersion>2022.3.62</NetcodePatcherUnityVersion>
+    <NetcodePatcherNetcodeVersion>1.12.0</NetcodePatcherNetcodeVersion>
+    <NetcodePatcherTransportVersion>1.0.0</NetcodePatcherTransportVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\**\*.cs" Exclude="..\_build\**;..\obj\**;..\bin\**" />
+    <EmbeddedResource Include="..\ghostngo" LogicalName="ghostCodes.ghostngo" />
+    <EmbeddedResource Include="..\Assets\zap" LogicalName="ghostCodes.Assets.zap" />
+    <EmbeddedResource Include="..\Assets\charge" LogicalName="ghostCodes.Assets.charge" />
+    <EmbeddedResource Include="..\Assets\girl" LogicalName="ghostCodes.Assets.girl" />
+    <EmbeddedResource Include="..\Assets\terminal" LogicalName="ghostCodes.Assets.terminal" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.1" PrivateAssets="all" />
+    <Reference Include="$(GameManaged)\Assembly-CSharp.dll" Publicize="true" Private="false" />
+    <GameDll Include="$(GameManaged)\*.dll" Exclude="$(GameManaged)\Assembly-CSharp.dll;$(GameManaged)\mscorlib.dll;$(GameManaged)\netstandard.dll;$(GameManaged)\System*.dll;$(GameManaged)\Mono.*.dll;$(GameManaged)\Microsoft.*.dll" />
+    <Reference Include="@(GameDll)" Private="false" />
+    <Reference Include="$(BepCore)\BepInEx.dll" Private="false" />
+    <Reference Include="$(BepCore)\0Harmony.dll" Private="false" />
+    <Reference Include="$(ModPackages)\darmuh-OpenLib-0.4.3\plugins\OpenLib.dll" Private="false" />
+    <Reference Include="$(ModPackages)\darmuh-darmuhsTerminalStuff-3.10.4\darmuhsTerminalStuff.dll" Private="false" />
+    <Reference Include="$(ModPackages)\Zehs-ToilHead-1.9.1\com.github.zehsteam.ToilHead.dll" Private="false" />
+    <Reference Include="E:\Vortex Mods\lethalcompany\AinaVT-LethalConfig-1.4.6\BepInEx\plugins\LethalConfig\LethalConfig.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <NetcodePatch Include="$(TargetPath)" />
+  </ItemGroup>
+</Project>

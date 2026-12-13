@@ -1,4 +1,4 @@
-﻿using TerminalStuff;
+﻿using TerminalStuff.SpecialStuff;
 
 namespace ghostCodes.Compatibility
 {

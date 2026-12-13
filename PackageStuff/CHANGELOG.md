@@ -1,5 +1,13 @@
 # ghostCodes Change Log
 
+## [2.5.3] (unofficial V81 fix build)
+ - Rebuilt for Lethal Company V81 with NetcodePatcher 4.5.0, all of the mod's RPCs work again.
+ - Haunted scrap: ``ActivateItemServerRpc`` (removed in V81) replaced with ``ActivateItemRpc``.
+ - darmuhsTerminalStuff compatibility updated for 3.10.x (``ShortcutBindings`` moved to ``TerminalStuff.SpecialStuff``).
+ - Battery haunt also affects the item in the utility slot.
+ - Depends on OpenLib 0.4.3.
+
+
 ## [2.5.2]
  - Updated death note to use a menu system for fairness between player names.
 	- To open the death note menu type ``leave me alone`` in the terminal while you are haunted.

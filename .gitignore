@@ -361,3 +361,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# V81 fix build
+_build/bin/
+_build/obj/
+release/
