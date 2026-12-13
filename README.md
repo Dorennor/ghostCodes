@@ -1,4 +1,11 @@
-# ghostCodes by darmuh
+# ghostCodes by darmuh — unofficial V81 fix build
+
+> This is an unofficial update of [darmuh's ghostCodes](https://github.com/darmuh/ghostcodes) ([Thunderstore](https://thunderstore.io/c/lethal-company/p/darmuh/ghostCodes/)) for Lethal Company **V81**. All credit for the mod goes to darmuh. MIT license.
+>
+> **Download:** see [Releases](../../releases). **Requires** [BepInExPack](https://thunderstore.io/c/lethal-company/p/BepInEx/BepInExPack/) and [darmuh-OpenLib 0.4.3](https://thunderstore.io/c/lethal-company/p/darmuh/OpenLib/) or newer. Every player in the lobby needs the same ghostCodes version.
+>
+> Changes in 2.5.3: see [CHANGELOG](PackageStuff/CHANGELOG.md); build notes: [BUILDING.md](BUILDING.md).
+
 
 ## Description
 
