@@ -7,9 +7,10 @@ V81 fixes (2.5.3):
   via `NetworkBehaviour.__registerRpc`; the 3.x-patched 2.5.2 build registered into the legacy
   `NetworkManager.__rpc_func_table`, so every `NetHandler` RPC silently did nothing.
 - `Interactions/Items.cs`: `ActivateItemServerRpc` (removed in V81) -> `ActivateItemRpc` (haunted scrap).
-- `Compatibility/TerminalStuff.cs`: darmuhsTerminalStuff 3.10.x moved `ShortcutBindings` to `TerminalStuff.SpecialStuff`.
+- `Compatibility/TerminalStuff.cs`: darmuhsTerminalStuff 3.10.x moved `ShortcutBindings` to `TerminalStuff.SpecialStuff`;
+  the access sits in a NoInlining method behind try/catch, so an outdated TerminalStuff only logs a warning.
 - `Interactions/Items.cs` `PlayerAffectBatteries`: also the utility slot item (`ItemOnlySlot`, not part of `ItemSlots`).
-- Manifest dependency `darmuh-OpenLib-0.4.3` (0.2.11 still loads, but 0.4.3 is the current V81-checked one).
+- OpenLib 0.4.3 required (manifest dependency and `BepInDependency` minimum version; built and checked against it).
 
 Pull upstream updates: `git fetch upstream && git merge upstream/master`
 

@@ -9,7 +9,7 @@ using UnityEngine;
 namespace ghostCodes
 {
     [BepInPlugin("darmuh.ghostCodes", "ghostCodes", (PluginInfo.PLUGIN_VERSION))]
-    [BepInDependency("darmuh.OpenLib", "0.2.11")] //hard dependency for my library
+    [BepInDependency("darmuh.OpenLib", "0.4.3")] //hard dependency for my library
 
     public class Plugin : BaseUnityPlugin
     {

@@ -5,7 +5,8 @@
  - Haunted scrap: ``ActivateItemServerRpc`` (removed in V81) replaced with ``ActivateItemRpc``.
  - darmuhsTerminalStuff compatibility updated for 3.10.x (``ShortcutBindings`` moved to ``TerminalStuff.SpecialStuff``).
  - Battery haunt also affects the item in the utility slot.
- - Depends on OpenLib 0.4.3.
+ - Depends on OpenLib 0.4.3 (also as the BepInEx minimum version).
+ - An outdated darmuhsTerminalStuff only logs a warning instead of breaking the death note menu.
 
 
 ## [2.5.2]
