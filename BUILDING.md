@@ -11,7 +11,7 @@ V81 fixes (2.5.3):
 - `Interactions/Items.cs` `PlayerAffectBatteries`: also the utility slot item (`ItemOnlySlot`, not part of `ItemSlots`).
 - Manifest dependency `darmuh-OpenLib-0.4.3` (0.2.11 still loads, but 0.4.3 is the current V81-checked one).
 
-Pull upstream updates: `git fetch upstream && git merge upstream/main`
+Pull upstream updates: `git fetch upstream && git merge upstream/master`
 
 Build (minimal project, NetcodePatcher 4.x is used as an MSBuild SDK; the upstream `ghostCodes.csproj` has
 hardcoded paths and a netcode-patch 3.x Exec):
