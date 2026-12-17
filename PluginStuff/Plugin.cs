@@ -3,6 +3,8 @@ using BepInEx.Logging;
 using GameNetcodeStuff;
 using ghostCodes.Configs;
 using HarmonyLib;
+using System;
+using System.Linq;
 using System.Reflection;
 using UnityEngine;
 
@@ -18,7 +20,7 @@ namespace ghostCodes
         {
             public const string PLUGIN_GUID = "darmuh.ghostCodes";
             public const string PLUGIN_NAME = "ghostCodes";
-            public const string PLUGIN_VERSION = "2.5.3";
+            public const string PLUGIN_VERSION = "2.5.4";
         }
 
         internal static new ManualLogSource GC;
@@ -56,8 +58,7 @@ namespace ghostCodes
             Patches.OpenLibEvents.Subscribers();
             //start of networking stuff
 
-            var types = Assembly.GetExecutingAssembly().GetTypes();
-            foreach (var type in types)
+            foreach (var type in GetLoadableTypes(Assembly.GetExecutingAssembly()))
             {
                 var methods = type.GetMethods(BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
                 foreach (var method in methods)
@@ -71,6 +72,20 @@ namespace ghostCodes
             }
 
             //end of networking stuff
+        }
+
+        // GetTypes() throws when a soft dependency is missing (e.g. Compatibility.ToilHead without ToilHead installed),
+        // which used to abort the RPC registration loop above. Skip the types that can't load instead.
+        private static Type[] GetLoadableTypes(Assembly assembly)
+        {
+            try
+            {
+                return assembly.GetTypes();
+            }
+            catch (ReflectionTypeLoadException e)
+            {
+                return e.Types.Where(type => type != null).ToArray();
+            }
         }
 
         public static void MoreLogs(string message)

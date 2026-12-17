@@ -1,5 +1,8 @@
 # ghostCodes Change Log
 
+## [2.5.4] (unofficial V81 fix build)
+ - Fixed startup error ``ReflectionTypeLoadException`` when ToilHead is not installed: it stopped the mod's network setup loop. Types of missing soft dependencies are now skipped.
+
 ## [2.5.3] (unofficial V81 fix build)
  - Rebuilt for Lethal Company V81 with NetcodePatcher 4.5.0, all of the mod's RPCs work again.
  - Haunted scrap: ``ActivateItemServerRpc`` (removed in V81) replaced with ``ActivateItemRpc``.

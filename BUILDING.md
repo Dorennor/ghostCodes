@@ -2,6 +2,9 @@
 
 Private fork of [darmuh/ghostcodes](https://github.com/darmuh/ghostcodes) (Thunderstore: darmuh-ghostCodes 2.5.2).
 
+2.5.4: `Plugin.Awake` no longer calls bare `Assembly.GetTypes()` (threw `ReflectionTypeLoadException` without ToilHead and aborted the
+`RuntimeInitializeOnLoadMethod` loop); `GetLoadableTypes` skips types of missing soft dependencies.
+
 V81 fixes (2.5.3):
 - Netcode: rebuilt with NetcodePatcher 4.5.0 (`-uv 2022.3.62 -nv 1.12.0`). V81 Netcode only dispatches RPCs registered
   via `NetworkBehaviour.__registerRpc`; the 3.x-patched 2.5.2 build registered into the legacy
