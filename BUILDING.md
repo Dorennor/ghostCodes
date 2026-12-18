@@ -2,6 +2,10 @@
 
 Private fork of [darmuh/ghostcodes](https://github.com/darmuh/ghostcodes) (Thunderstore: darmuh-ghostCodes 2.5.2).
 
+2.5.5: `TerminalAdditions.ProtectVanillaConfirmKeywords` - OpenLib 0.4.3 `AddingThings.BaseCommandCreation` (command type 1)
+puts the vanilla `confirm`/`deny` keywords into `OpenLib.Plugin.KeywordsAdded`, so `RemoveThings.DeleteAllKeywords` destroyed
+them on lobby exit and left dead entries in `TerminalNodesList.allKeywords`. Any new command with a confirmation needs the same call.
+
 2.5.4: `Plugin.Awake` no longer calls bare `Assembly.GetTypes()` (threw `ReflectionTypeLoadException` without ToilHead and aborted the
 `RuntimeInitializeOnLoadMethod` loop); `GetLoadableTypes` skips types of missing soft dependencies.
 

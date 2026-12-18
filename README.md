@@ -4,7 +4,7 @@
 >
 > **Download:** see [Releases](../../releases). **Requires** [BepInExPack](https://thunderstore.io/c/lethal-company/p/BepInEx/BepInExPack/) and [darmuh-OpenLib 0.4.3](https://thunderstore.io/c/lethal-company/p/darmuh/OpenLib/) or newer. Every player in the lobby needs the same ghostCodes version.
 >
-> Changes in 2.5.4: see [CHANGELOG](PackageStuff/CHANGELOG.md); build notes: [BUILDING.md](BUILDING.md).
+> Changes in 2.5.5: see [CHANGELOG](PackageStuff/CHANGELOG.md); build notes: [BUILDING.md](BUILDING.md).
 
 
 ## Description

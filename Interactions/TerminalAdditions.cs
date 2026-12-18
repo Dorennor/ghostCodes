@@ -152,6 +152,23 @@ namespace ghostCodes
                 return;
 
             rebootNode = OpenLib.CoreMethods.AddingThings.AddNodeManual("ghostCodes_reboot", "reboot", AskTerminalReboot, true, 1, OpenLib.ConfigManager.ConfigSetup.defaultListing, 0, HandleRebootNode, null, "", $"Terminal Reboot has been cancelled.\r\n\r\n");
+            ProtectVanillaConfirmKeywords(rebootNode);
+        }
+
+        // OpenLib 0.4.3 reuses the game's own "confirm"/"deny" keywords for command confirmations, but also adds them to the
+        // keyword list a second time and registers them as its own. When the lobby closes it destroys them, which breaks the
+        // terminal, MrovLib and WeatherRegistry in the next lobby of the same game session. Undo that registration.
+        private static void ProtectVanillaConfirmKeywords(TerminalNode node)
+        {
+            if (node == null || node.terminalOptions == null)
+                return;
+
+            foreach (CompatibleNoun option in node.terminalOptions)
+                OpenLib.Plugin.KeywordsAdded.RemoveAll(keyword => keyword == option.noun);
+
+            // Distinct keeps the first copy of each keyword, so the vanilla order (LethalLevelLoader reads it by index) stays.
+            TerminalNodesList nodesList = Plugin.instance.Terminal.terminalNodes;
+            nodesList.allKeywords = nodesList.allKeywords.Distinct().ToArray();
         }
 
         private static void CreateDeathNoteNode()

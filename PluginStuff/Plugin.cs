@@ -20,7 +20,7 @@ namespace ghostCodes
         {
             public const string PLUGIN_GUID = "darmuh.ghostCodes";
             public const string PLUGIN_NAME = "ghostCodes";
-            public const string PLUGIN_VERSION = "2.5.4";
+            public const string PLUGIN_VERSION = "2.5.5";
         }
 
         internal static new ManualLogSource GC;

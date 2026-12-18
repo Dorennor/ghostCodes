@@ -1,5 +1,8 @@
 # ghostCodes Change Log
 
+## [2.5.5] (unofficial V81 fix build)
+ - Fixed the terminal, MrovLib and WeatherRegistry breaking after leaving a lobby and hosting again without restarting the game. The ``reboot`` command's confirmation made OpenLib destroy the game's own ``confirm`` and ``deny`` keywords when the lobby closed.
+
 ## [2.5.4] (unofficial V81 fix build)
  - Fixed startup error ``ReflectionTypeLoadException`` when ToilHead is not installed: it stopped the mod's network setup loop. Types of missing soft dependencies are now skipped.
 
